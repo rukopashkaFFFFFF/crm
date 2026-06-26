@@ -1,0 +1,489 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  PM
+  DEVELOPER
+  DESIGNER
+  SALES
+}
+
+enum ClientStatus {
+  LEAD
+  ACTIVE
+  INACTIVE
+  CHURNED
+}
+
+enum ClientSource {
+  REFERRAL
+  WEBSITE
+  COLD
+  OTHER
+}
+
+enum LeadStage {
+  NEW
+  CONTACTED
+  PROPOSAL_SENT
+  NEGOTIATION
+  WON
+  LOST
+}
+
+enum ProjectStatus {
+  PLANNING
+  IN_PROGRESS
+  REVIEW
+  COMPLETED
+  ON_HOLD
+  CANCELLED
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  IN_REVIEW
+  DONE
+  CANCELLED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PAID
+  OVERDUE
+  CANCELLED
+}
+
+enum EstimateStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  DECLINED
+}
+
+enum NotificationType {
+  INFO
+  WARNING
+  SUCCESS
+  ERROR
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String?
+  email         String   @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?
+  role          Role     @default(DEVELOPER)
+  avatar        String?
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  accounts        Account[]
+  sessions        Session[]
+  assignedClients Client[]      @relation("ClientAssignee")
+  managedProjects Project[]     @relation("ProjectManager")
+  assignedTasks   Task[]        @relation("TaskAssignee")
+  timeEntries     TimeEntry[]
+  comments        Comment[]
+  uploadedFiles   Attachment[]  @relation("FileUploader")
+  activities      Activity[]
+  notifications   Notification[]
+  inviteTokens    InviteToken[]
+
+  @@index([role])
+  @@index([email])
+  @@map("users")
+}
+
+model InviteToken {
+  id        String   @id @default(cuid())
+  email     String
+  token     String   @unique
+  role      Role     @default(DEVELOPER)
+  invitedById String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  invitedBy User @relation(fields: [invitedById], references: [id])
+
+  @@index([token])
+  @@index([email])
+  @@index([expiresAt])
+  @@map("invite_tokens")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@id([identifier, token])
+  @@map("verification_tokens")
+}
+
+model Client {
+  id            String       @id @default(cuid())
+  name          String
+  email         String?
+  phone         String?
+  company       String?
+  website       String?
+  country       String?
+  notes         String?
+  status        ClientStatus @default(LEAD)
+  source        ClientSource @default(OTHER)
+  tags          String[]
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  assignedToId  String?
+
+  assignedTo User?    @relation("ClientAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  leads      Lead[]
+  projects   Project[]
+  invoices   Invoice[]
+  estimates  Estimate[]
+  activities Activity[]
+  portalTokens ClientPortalToken[]
+
+  @@index([status])
+  @@index([source])
+  @@index([assignedToId])
+  @@index([email])
+  @@index([createdAt])
+  @@map("clients")
+}
+
+model Lead {
+  id                String    @id @default(cuid())
+  clientId          String
+  stage             LeadStage @default(NEW)
+  value             Decimal   @default(0) @db.Decimal(10, 2)
+  probability       Int       @default(0)
+  expectedCloseDate DateTime?
+  notes             String?
+  lostReason        String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@index([stage])
+  @@index([probability])
+  @@index([clientId, stage])
+  @@map("leads")
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  clientId    String
+  name        String
+  description String?
+  status      ProjectStatus @default(PLANNING)
+  startDate   DateTime?
+  endDate     DateTime?
+  budget      Decimal       @default(0) @db.Decimal(12, 2)
+  spent       Decimal       @default(0) @db.Decimal(12, 2)
+  pmId        String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  client    Client  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  pm        User?   @relation("ProjectManager", fields: [pmId], references: [id], onDelete: SetNull)
+  tasks     Task[]
+  invoices  Invoice[]
+  estimates Estimate[]
+  comments  Comment[]
+  files     Attachment[]
+  activities   Activity[]
+  milestones   Milestone[]
+  portalTokens ClientPortalToken[]
+
+  @@index([clientId])
+  @@index([pmId])
+  @@index([status])
+  @@index([clientId, status])
+  @@map("projects")
+}
+
+model Task {
+  id             String       @id @default(cuid())
+  projectId      String
+  assigneeId     String?
+  title          String
+  description    String?
+  status         TaskStatus   @default(TODO)
+  priority       TaskPriority @default(MEDIUM)
+  startDate      DateTime?
+  dueDate        DateTime?
+  estimatedHours Decimal      @default(0) @db.Decimal(6, 2)
+  position       Int          @default(0)
+  parentTaskId   String?
+  completedAt    DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  project    Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assignee   User?   @relation("TaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  parentTask Task?   @relation("TaskSubtasks", fields: [parentTaskId], references: [id], onDelete: SetNull)
+  subtasks   Task[]  @relation("TaskSubtasks")
+
+  timeEntries TimeEntry[]
+  comments    Comment[]
+  files       Attachment[]
+  activities  Activity[]
+
+  @@index([projectId])
+  @@index([assigneeId])
+  @@index([status])
+  @@index([priority])
+  @@index([parentTaskId])
+  @@index([projectId, status])
+  @@index([projectId, assigneeId])
+  @@map("tasks")
+}
+
+model Milestone {
+  id          String   @id @default(cuid())
+  projectId   String
+  title       String
+  description String?
+  dueDate     DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@index([dueDate])
+  @@map("milestones")
+}
+
+model TimeEntry {
+  id          String   @id @default(cuid())
+  taskId      String
+  userId      String
+  description String?
+  hours       Decimal  @default(0) @db.Decimal(6, 2)
+  date        DateTime @default(now())
+  billable    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([taskId])
+  @@index([userId])
+  @@index([date])
+  @@index([userId, date])
+  @@map("time_entries")
+}
+
+model Comment {
+  id         String   @id @default(cuid())
+  content    String
+  authorId   String
+  projectId  String?
+  taskId     String?
+  isInternal Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  author  User     @relation(fields: [authorId], references: [id])
+  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  task    Task?    @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  files   Attachment[]
+
+  @@index([authorId])
+  @@index([projectId])
+  @@index([taskId])
+  @@index([createdAt])
+  @@map("comments")
+}
+
+model Invoice {
+  id        String        @id @default(cuid())
+  clientId  String
+  projectId String?
+  number    String        @unique
+  status    InvoiceStatus @default(DRAFT)
+  subtotal  Decimal       @default(0) @db.Decimal(12, 2)
+  tax       Decimal       @default(0) @db.Decimal(12, 2)
+  total     Decimal       @default(0) @db.Decimal(12, 2)
+  currency  String        @default("USD")
+  dueDate   DateTime?
+  paidAt    DateTime?
+  notes     String?
+  lineItems Json          @default("[]")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  client  Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  project Project? @relation(fields: [projectId], references: [id])
+
+  @@index([clientId])
+  @@index([projectId])
+  @@index([status])
+  @@index([dueDate])
+  @@index([number])
+  @@map("invoices")
+}
+
+model Estimate {
+  id         String         @id @default(cuid())
+  clientId   String
+  projectId  String?
+  status     EstimateStatus @default(DRAFT)
+  total      Decimal        @default(0) @db.Decimal(12, 2)
+  validUntil DateTime?
+  lineItems  Json           @default("[]")
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  client  Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  project Project? @relation(fields: [projectId], references: [id])
+
+  @@index([clientId])
+  @@index([projectId])
+  @@index([status])
+  @@map("estimates")
+}
+
+model Attachment {
+  id           String   @id @default(cuid())
+  name         String
+  url          String
+  size         Int      @default(0)
+  mimeType     String?
+  uploadedById String
+  projectId    String?
+  taskId       String?
+  commentId    String?
+  createdAt    DateTime @default(now())
+
+  uploadedBy User     @relation("FileUploader", fields: [uploadedById], references: [id])
+  project    Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  task       Task?    @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  comment    Comment? @relation(fields: [commentId], references: [id], onDelete: SetNull)
+
+  @@index([uploadedById])
+  @@index([projectId])
+  @@index([taskId])
+  @@index([commentId])
+  @@map("attachments")
+}
+
+model Activity {
+  id          String   @id @default(cuid())
+  type        String
+  description String
+  userId      String
+  clientId    String?
+  projectId   String?
+  taskId      String?
+  metadata    Json     @default("{}")
+  createdAt   DateTime @default(now())
+
+  user    User     @relation(fields: [userId], references: [id])
+  client  Client?  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  task    Task?    @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([clientId])
+  @@index([projectId])
+  @@index([taskId])
+  @@index([createdAt])
+  @@index([type])
+  @@map("activities")
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      NotificationType @default(INFO)
+  read      Boolean          @default(false)
+  link      String?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([read])
+  @@index([userId, read])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+model ClientPortalToken {
+  id        String   @id @default(cuid())
+  clientId  String
+  projectId String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  client  Client  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@index([projectId])
+  @@index([token])
+  @@index([expiresAt])
+  @@map("client_portal_tokens")
+}
