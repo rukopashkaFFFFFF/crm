@@ -8,12 +8,10 @@ import {
   Briefcase,
   ListTodo,
   Clock,
-  FileText,
   ClipboardList,
   Settings,
   UserPlus,
   DollarSign,
-  ChevronRight,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -38,8 +36,7 @@ const navItems = [
   { href: "/dashboard/projects", label: "Projects", icon: Briefcase, resource: "projects" },
   { href: "/dashboard/tasks", label: "Tasks", icon: ListTodo, resource: "tasks" },
   { href: "/dashboard/time", label: "Time", icon: Clock, resource: "time" },
-  { href: "/dashboard/invoices", label: "Invoices", icon: FileText, resource: "invoices" },
-  { href: "/dashboard/estimates", label: "Estimates", icon: DollarSign, resource: "estimates" },
+  { href: "/dashboard/finance", label: "Finance", icon: DollarSign, resource: "invoices" },
   { href: "/dashboard/team", label: "Team", icon: UserPlus, resource: "team" },
   { href: "/dashboard/settings", label: "Settings", icon: Settings, resource: "settings" },
 ]

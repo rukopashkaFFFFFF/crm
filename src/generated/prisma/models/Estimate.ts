@@ -27,10 +27,14 @@ export type AggregateEstimate = {
 }
 
 export type EstimateAvgAggregateOutputType = {
+  subtotal: runtime.Decimal | null
+  tax: runtime.Decimal | null
   total: runtime.Decimal | null
 }
 
 export type EstimateSumAggregateOutputType = {
+  subtotal: runtime.Decimal | null
+  tax: runtime.Decimal | null
   total: runtime.Decimal | null
 }
 
@@ -39,8 +43,12 @@ export type EstimateMinAggregateOutputType = {
   clientId: string | null
   projectId: string | null
   status: $Enums.EstimateStatus | null
+  subtotal: runtime.Decimal | null
+  tax: runtime.Decimal | null
   total: runtime.Decimal | null
+  currency: string | null
   validUntil: Date | null
+  notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,8 +58,12 @@ export type EstimateMaxAggregateOutputType = {
   clientId: string | null
   projectId: string | null
   status: $Enums.EstimateStatus | null
+  subtotal: runtime.Decimal | null
+  tax: runtime.Decimal | null
   total: runtime.Decimal | null
+  currency: string | null
   validUntil: Date | null
+  notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -61,8 +73,12 @@ export type EstimateCountAggregateOutputType = {
   clientId: number
   projectId: number
   status: number
+  subtotal: number
+  tax: number
   total: number
+  currency: number
   validUntil: number
+  notes: number
   lineItems: number
   createdAt: number
   updatedAt: number
@@ -71,10 +87,14 @@ export type EstimateCountAggregateOutputType = {
 
 
 export type EstimateAvgAggregateInputType = {
+  subtotal?: true
+  tax?: true
   total?: true
 }
 
 export type EstimateSumAggregateInputType = {
+  subtotal?: true
+  tax?: true
   total?: true
 }
 
@@ -83,8 +103,12 @@ export type EstimateMinAggregateInputType = {
   clientId?: true
   projectId?: true
   status?: true
+  subtotal?: true
+  tax?: true
   total?: true
+  currency?: true
   validUntil?: true
+  notes?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -94,8 +118,12 @@ export type EstimateMaxAggregateInputType = {
   clientId?: true
   projectId?: true
   status?: true
+  subtotal?: true
+  tax?: true
   total?: true
+  currency?: true
   validUntil?: true
+  notes?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -105,8 +133,12 @@ export type EstimateCountAggregateInputType = {
   clientId?: true
   projectId?: true
   status?: true
+  subtotal?: true
+  tax?: true
   total?: true
+  currency?: true
   validUntil?: true
+  notes?: true
   lineItems?: true
   createdAt?: true
   updatedAt?: true
@@ -204,8 +236,12 @@ export type EstimateGroupByOutputType = {
   clientId: string
   projectId: string | null
   status: $Enums.EstimateStatus
+  subtotal: runtime.Decimal
+  tax: runtime.Decimal
   total: runtime.Decimal
+  currency: string
   validUntil: Date | null
+  notes: string | null
   lineItems: runtime.JsonValue
   createdAt: Date
   updatedAt: Date
@@ -239,8 +275,12 @@ export type EstimateWhereInput = {
   clientId?: Prisma.StringFilter<"Estimate"> | string
   projectId?: Prisma.StringNullableFilter<"Estimate"> | string | null
   status?: Prisma.EnumEstimateStatusFilter<"Estimate"> | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFilter<"Estimate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFilter<"Estimate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"Estimate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFilter<"Estimate"> | string
   validUntil?: Prisma.DateTimeNullableFilter<"Estimate"> | Date | string | null
+  notes?: Prisma.StringNullableFilter<"Estimate"> | string | null
   lineItems?: Prisma.JsonFilter<"Estimate">
   createdAt?: Prisma.DateTimeFilter<"Estimate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Estimate"> | Date | string
@@ -253,8 +293,12 @@ export type EstimateOrderByWithRelationInput = {
   clientId?: Prisma.SortOrder
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  tax?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   lineItems?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -270,8 +314,12 @@ export type EstimateWhereUniqueInput = Prisma.AtLeast<{
   clientId?: Prisma.StringFilter<"Estimate"> | string
   projectId?: Prisma.StringNullableFilter<"Estimate"> | string | null
   status?: Prisma.EnumEstimateStatusFilter<"Estimate"> | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFilter<"Estimate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFilter<"Estimate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"Estimate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFilter<"Estimate"> | string
   validUntil?: Prisma.DateTimeNullableFilter<"Estimate"> | Date | string | null
+  notes?: Prisma.StringNullableFilter<"Estimate"> | string | null
   lineItems?: Prisma.JsonFilter<"Estimate">
   createdAt?: Prisma.DateTimeFilter<"Estimate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Estimate"> | Date | string
@@ -284,8 +332,12 @@ export type EstimateOrderByWithAggregationInput = {
   clientId?: Prisma.SortOrder
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  tax?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   lineItems?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -304,8 +356,12 @@ export type EstimateScalarWhereWithAggregatesInput = {
   clientId?: Prisma.StringWithAggregatesFilter<"Estimate"> | string
   projectId?: Prisma.StringNullableWithAggregatesFilter<"Estimate"> | string | null
   status?: Prisma.EnumEstimateStatusWithAggregatesFilter<"Estimate"> | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalWithAggregatesFilter<"Estimate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalWithAggregatesFilter<"Estimate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalWithAggregatesFilter<"Estimate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringWithAggregatesFilter<"Estimate"> | string
   validUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"Estimate"> | Date | string | null
+  notes?: Prisma.StringNullableWithAggregatesFilter<"Estimate"> | string | null
   lineItems?: Prisma.JsonWithAggregatesFilter<"Estimate">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Estimate"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Estimate"> | Date | string
@@ -314,8 +370,12 @@ export type EstimateScalarWhereWithAggregatesInput = {
 export type EstimateCreateInput = {
   id?: string
   status?: $Enums.EstimateStatus
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   validUntil?: Date | string | null
+  notes?: string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -328,8 +388,12 @@ export type EstimateUncheckedCreateInput = {
   clientId: string
   projectId?: string | null
   status?: $Enums.EstimateStatus
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   validUntil?: Date | string | null
+  notes?: string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -338,8 +402,12 @@ export type EstimateUncheckedCreateInput = {
 export type EstimateUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumEstimateStatusFieldUpdateOperationsInput | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -352,8 +420,12 @@ export type EstimateUncheckedUpdateInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEstimateStatusFieldUpdateOperationsInput | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -364,8 +436,12 @@ export type EstimateCreateManyInput = {
   clientId: string
   projectId?: string | null
   status?: $Enums.EstimateStatus
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   validUntil?: Date | string | null
+  notes?: string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -374,8 +450,12 @@ export type EstimateCreateManyInput = {
 export type EstimateUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumEstimateStatusFieldUpdateOperationsInput | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -386,8 +466,12 @@ export type EstimateUncheckedUpdateManyInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEstimateStatusFieldUpdateOperationsInput | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -408,14 +492,20 @@ export type EstimateCountOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  tax?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   validUntil?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   lineItems?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type EstimateAvgOrderByAggregateInput = {
+  subtotal?: Prisma.SortOrder
+  tax?: Prisma.SortOrder
   total?: Prisma.SortOrder
 }
 
@@ -424,8 +514,12 @@ export type EstimateMaxOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  tax?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   validUntil?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -435,13 +529,19 @@ export type EstimateMinOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  tax?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   validUntil?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type EstimateSumOrderByAggregateInput = {
+  subtotal?: Prisma.SortOrder
+  tax?: Prisma.SortOrder
   total?: Prisma.SortOrder
 }
 
@@ -536,8 +636,12 @@ export type EnumEstimateStatusFieldUpdateOperationsInput = {
 export type EstimateCreateWithoutClientInput = {
   id?: string
   status?: $Enums.EstimateStatus
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   validUntil?: Date | string | null
+  notes?: string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -548,8 +652,12 @@ export type EstimateUncheckedCreateWithoutClientInput = {
   id?: string
   projectId?: string | null
   status?: $Enums.EstimateStatus
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   validUntil?: Date | string | null
+  notes?: string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -589,8 +697,12 @@ export type EstimateScalarWhereInput = {
   clientId?: Prisma.StringFilter<"Estimate"> | string
   projectId?: Prisma.StringNullableFilter<"Estimate"> | string | null
   status?: Prisma.EnumEstimateStatusFilter<"Estimate"> | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFilter<"Estimate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFilter<"Estimate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"Estimate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFilter<"Estimate"> | string
   validUntil?: Prisma.DateTimeNullableFilter<"Estimate"> | Date | string | null
+  notes?: Prisma.StringNullableFilter<"Estimate"> | string | null
   lineItems?: Prisma.JsonFilter<"Estimate">
   createdAt?: Prisma.DateTimeFilter<"Estimate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Estimate"> | Date | string
@@ -599,8 +711,12 @@ export type EstimateScalarWhereInput = {
 export type EstimateCreateWithoutProjectInput = {
   id?: string
   status?: $Enums.EstimateStatus
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   validUntil?: Date | string | null
+  notes?: string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -611,8 +727,12 @@ export type EstimateUncheckedCreateWithoutProjectInput = {
   id?: string
   clientId: string
   status?: $Enums.EstimateStatus
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   validUntil?: Date | string | null
+  notes?: string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -648,8 +768,12 @@ export type EstimateCreateManyClientInput = {
   id?: string
   projectId?: string | null
   status?: $Enums.EstimateStatus
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   validUntil?: Date | string | null
+  notes?: string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -658,8 +782,12 @@ export type EstimateCreateManyClientInput = {
 export type EstimateUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumEstimateStatusFieldUpdateOperationsInput | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -670,8 +798,12 @@ export type EstimateUncheckedUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEstimateStatusFieldUpdateOperationsInput | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -681,8 +813,12 @@ export type EstimateUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumEstimateStatusFieldUpdateOperationsInput | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -692,8 +828,12 @@ export type EstimateCreateManyProjectInput = {
   id?: string
   clientId: string
   status?: $Enums.EstimateStatus
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   validUntil?: Date | string | null
+  notes?: string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -702,8 +842,12 @@ export type EstimateCreateManyProjectInput = {
 export type EstimateUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumEstimateStatusFieldUpdateOperationsInput | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -714,8 +858,12 @@ export type EstimateUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumEstimateStatusFieldUpdateOperationsInput | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -725,8 +873,12 @@ export type EstimateUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumEstimateStatusFieldUpdateOperationsInput | $Enums.EstimateStatus
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tax?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -739,8 +891,12 @@ export type EstimateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   clientId?: boolean
   projectId?: boolean
   status?: boolean
+  subtotal?: boolean
+  tax?: boolean
   total?: boolean
+  currency?: boolean
   validUntil?: boolean
+  notes?: boolean
   lineItems?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -753,8 +909,12 @@ export type EstimateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   clientId?: boolean
   projectId?: boolean
   status?: boolean
+  subtotal?: boolean
+  tax?: boolean
   total?: boolean
+  currency?: boolean
   validUntil?: boolean
+  notes?: boolean
   lineItems?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -767,8 +927,12 @@ export type EstimateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   clientId?: boolean
   projectId?: boolean
   status?: boolean
+  subtotal?: boolean
+  tax?: boolean
   total?: boolean
+  currency?: boolean
   validUntil?: boolean
+  notes?: boolean
   lineItems?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -781,14 +945,18 @@ export type EstimateSelectScalar = {
   clientId?: boolean
   projectId?: boolean
   status?: boolean
+  subtotal?: boolean
+  tax?: boolean
   total?: boolean
+  currency?: boolean
   validUntil?: boolean
+  notes?: boolean
   lineItems?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EstimateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "projectId" | "status" | "total" | "validUntil" | "lineItems" | "createdAt" | "updatedAt", ExtArgs["result"]["estimate"]>
+export type EstimateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "projectId" | "status" | "subtotal" | "tax" | "total" | "currency" | "validUntil" | "notes" | "lineItems" | "createdAt" | "updatedAt", ExtArgs["result"]["estimate"]>
 export type EstimateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   project?: boolean | Prisma.Estimate$projectArgs<ExtArgs>
@@ -813,8 +981,12 @@ export type $EstimatePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     clientId: string
     projectId: string | null
     status: $Enums.EstimateStatus
+    subtotal: runtime.Decimal
+    tax: runtime.Decimal
     total: runtime.Decimal
+    currency: string
     validUntil: Date | null
+    notes: string | null
     lineItems: runtime.JsonValue
     createdAt: Date
     updatedAt: Date
@@ -1247,8 +1419,12 @@ export interface EstimateFieldRefs {
   readonly clientId: Prisma.FieldRef<"Estimate", 'String'>
   readonly projectId: Prisma.FieldRef<"Estimate", 'String'>
   readonly status: Prisma.FieldRef<"Estimate", 'EstimateStatus'>
+  readonly subtotal: Prisma.FieldRef<"Estimate", 'Decimal'>
+  readonly tax: Prisma.FieldRef<"Estimate", 'Decimal'>
   readonly total: Prisma.FieldRef<"Estimate", 'Decimal'>
+  readonly currency: Prisma.FieldRef<"Estimate", 'String'>
   readonly validUntil: Prisma.FieldRef<"Estimate", 'DateTime'>
+  readonly notes: Prisma.FieldRef<"Estimate", 'String'>
   readonly lineItems: Prisma.FieldRef<"Estimate", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Estimate", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Estimate", 'DateTime'>

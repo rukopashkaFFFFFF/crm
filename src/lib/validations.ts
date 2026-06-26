@@ -100,3 +100,42 @@ export const createMilestoneSchema = z.object({
   description: z.string().optional().or(z.literal("")),
   dueDate: z.string().optional().nullable(),
 })
+
+const lineItemSchema = z.object({
+  id: z.string().optional(),
+  description: z.string().min(1),
+  quantity: z.coerce.number().min(0),
+  unitPrice: z.coerce.number().min(0),
+  tax: z.coerce.number().min(0).default(0),
+})
+
+export const createInvoiceSchema = z.object({
+  clientId: z.string().min(1),
+  projectId: z.string().optional().nullable(),
+  currency: z.string().default("USD"),
+  dueDate: z.string().optional().nullable(),
+  notes: z.string().optional().or(z.literal("")),
+  terms: z.string().optional().or(z.literal("")),
+  lineItems: z.array(lineItemSchema).min(1, "At least one line item required"),
+})
+
+export const updateInvoiceSchema = createInvoiceSchema.partial().extend({
+  status: z.enum(["DRAFT", "SENT", "PAID", "OVERDUE", "CANCELLED"]).optional(),
+})
+
+export const createEstimateSchema = z.object({
+  clientId: z.string().min(1),
+  projectId: z.string().optional().nullable(),
+  currency: z.string().default("USD"),
+  validUntil: z.string().optional().nullable(),
+  notes: z.string().optional().or(z.literal("")),
+  lineItems: z.array(lineItemSchema).min(1, "At least one line item required"),
+})
+
+export const recordPaymentSchema = z.object({
+  invoiceId: z.string().min(1),
+  amount: z.coerce.number().min(0.01, "Amount must be positive"),
+  date: z.string().optional(),
+  method: z.enum(["BANK_TRANSFER", "CREDIT_CARD", "PAYPAL", "CASH", "CHECK", "OTHER"]).default("BANK_TRANSFER"),
+  notes: z.string().optional().or(z.literal("")),
+})

@@ -363,16 +363,19 @@ model Invoice {
   subtotal  Decimal       @default(0) @db.Decimal(12, 2)
   tax       Decimal       @default(0) @db.Decimal(12, 2)
   total     Decimal       @default(0) @db.Decimal(12, 2)
+  paidAmount Decimal      @default(0) @db.Decimal(12, 2)
   currency  String        @default("USD")
   dueDate   DateTime?
   paidAt    DateTime?
   notes     String?
+  terms     String?
   lineItems Json          @default("[]")
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
 
-  client  Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
-  project Project? @relation(fields: [projectId], references: [id])
+  client   Client    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  project  Project?  @relation(fields: [projectId], references: [id])
+  payments Payment[]
 
   @@index([clientId])
   @@index([projectId])
@@ -387,8 +390,12 @@ model Estimate {
   clientId   String
   projectId  String?
   status     EstimateStatus @default(DRAFT)
+  subtotal   Decimal        @default(0) @db.Decimal(12, 2)
+  tax        Decimal        @default(0) @db.Decimal(12, 2)
   total      Decimal        @default(0) @db.Decimal(12, 2)
+  currency   String         @default("USD")
   validUntil DateTime?
+  notes      String?
   lineItems  Json           @default("[]")
   createdAt  DateTime       @default(now())
   updatedAt  DateTime       @updatedAt
@@ -400,6 +407,22 @@ model Estimate {
   @@index([projectId])
   @@index([status])
   @@map("estimates")
+}
+
+model Payment {
+  id        String   @id @default(cuid())
+  invoiceId String
+  amount    Decimal  @default(0) @db.Decimal(12, 2)
+  date      DateTime @default(now())
+  method    String   @default("BANK_TRANSFER")
+  notes     String?
+  createdAt DateTime @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId])
+  @@index([date])
+  @@map("payments")
 }
 
 model Attachment {

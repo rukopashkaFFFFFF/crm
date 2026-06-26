@@ -65,6 +65,7 @@ export const ModelName = {
   Comment: 'Comment',
   Invoice: 'Invoice',
   Estimate: 'Estimate',
+  Payment: 'Payment',
   Attachment: 'Attachment',
   Activity: 'Activity',
   Notification: 'Notification',
@@ -280,10 +281,12 @@ export const InvoiceScalarFieldEnum = {
   subtotal: 'subtotal',
   tax: 'tax',
   total: 'total',
+  paidAmount: 'paidAmount',
   currency: 'currency',
   dueDate: 'dueDate',
   paidAt: 'paidAt',
   notes: 'notes',
+  terms: 'terms',
   lineItems: 'lineItems',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -297,14 +300,31 @@ export const EstimateScalarFieldEnum = {
   clientId: 'clientId',
   projectId: 'projectId',
   status: 'status',
+  subtotal: 'subtotal',
+  tax: 'tax',
   total: 'total',
+  currency: 'currency',
   validUntil: 'validUntil',
+  notes: 'notes',
   lineItems: 'lineItems',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type EstimateScalarFieldEnum = (typeof EstimateScalarFieldEnum)[keyof typeof EstimateScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  invoiceId: 'invoiceId',
+  amount: 'amount',
+  date: 'date',
+  method: 'method',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
 export const AttachmentScalarFieldEnum = {

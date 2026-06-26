@@ -88,6 +88,11 @@ export type Invoice = Prisma.InvoiceModel
  */
 export type Estimate = Prisma.EstimateModel
 /**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel
+/**
  * Model Attachment
  * 
  */
