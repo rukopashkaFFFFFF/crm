@@ -13,6 +13,7 @@ import {
   UserPlus,
   DollarSign,
   BarChart,
+  TrendingUp,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -40,6 +41,7 @@ const navItems = [
   { href: "/dashboard/finance", label: "Finance", icon: DollarSign, resource: "invoices" },
   { href: "/dashboard/team", label: "Team", icon: UserPlus, resource: "team" },
   { href: "/dashboard/reports", label: "Reports", icon: BarChart, resource: "reports" },
+  { href: "/dashboard/analytics", label: "Analytics", icon: TrendingUp, resource: "analytics" },
   { href: "/dashboard/settings", label: "Settings", icon: Settings, resource: "settings" },
 ]
 

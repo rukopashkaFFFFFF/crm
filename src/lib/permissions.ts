@@ -11,7 +11,7 @@ const permissions: Record<string, Permission> = {
     canManage: ["*"],
   },
   PM: {
-    canView: ["dashboard", "clients", "projects", "tasks", "time", "invoices", "estimates", "team", "reports"],
+    canView: ["dashboard", "clients", "projects", "tasks", "time", "invoices", "estimates", "team", "reports", "analytics"],
     canManage: ["projects", "clients", "tasks", "time", "estimates"],
   },
   DEVELOPER: {
