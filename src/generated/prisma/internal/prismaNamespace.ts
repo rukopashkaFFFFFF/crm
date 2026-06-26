@@ -1877,6 +1877,8 @@ export const UserScalarFieldEnum = {
   role: 'role',
   avatar: 'avatar',
   active: 'active',
+  hourlyRate: 'hourlyRate',
+  capacityHours: 'capacityHours',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1981,6 +1983,7 @@ export const ProjectScalarFieldEnum = {
   endDate: 'endDate',
   budget: 'budget',
   spent: 'spent',
+  hourlyRate: 'hourlyRate',
   pmId: 'pmId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2261,6 +2264,20 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -2313,20 +2330,6 @@ export type EnumLeadStageFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
  * Reference to a field of type 'LeadStage[]'
  */
 export type ListEnumLeadStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStage[]'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal'
- */
-export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal[]'
- */
-export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 

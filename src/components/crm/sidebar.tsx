@@ -12,6 +12,7 @@ import {
   Settings,
   UserPlus,
   DollarSign,
+  BarChart,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -38,6 +39,7 @@ const navItems = [
   { href: "/dashboard/time", label: "Time", icon: Clock, resource: "time" },
   { href: "/dashboard/finance", label: "Finance", icon: DollarSign, resource: "invoices" },
   { href: "/dashboard/team", label: "Team", icon: UserPlus, resource: "team" },
+  { href: "/dashboard/reports", label: "Reports", icon: BarChart, resource: "reports" },
   { href: "/dashboard/settings", label: "Settings", icon: Settings, resource: "settings" },
 ]
 

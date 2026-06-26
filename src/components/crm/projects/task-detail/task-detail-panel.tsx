@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { format } from "date-fns"
-import { X, Loader2, Clock, MessageSquare, Paperclip, ListChecks } from "lucide-react"
+import { X, Loader2, Clock, MessageSquare, ListChecks, Play, Square } from "lucide-react"
 
 import { updateTask, deleteTask, logTime } from "@/lib/actions/tasks"
 import { Button } from "@/components/ui/button"
@@ -21,6 +21,8 @@ import { Separator } from "@/components/ui/separator"
 import { TaskSubtasks } from "./task-subtasks"
 import { TaskComments } from "./task-comments"
 import { TaskTimeLog } from "./task-time-log"
+
+import { TaskTimer } from "@/components/crm/time/task-timer"
 
 type Task = any
 type User = { id: string; name: string | null; image: string | null }
@@ -174,9 +176,20 @@ function TaskEditForm({ task, users, onUpdated }: { task: Task; users: User[]; o
         <Label>Estimated Hours</Label>
         <Input type="number" step="0.5" {...register("estimatedHours")} />
       </div>
-      <Button type="submit" disabled={isSubmitting} className="w-full">
-        {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Save Changes
-      </Button>
+      <div className="flex items-center justify-between">
+        <TaskTimer taskId={task.id} taskTitle={task.title} onStop={(hours) => {
+          const fd = new FormData()
+          fd.set("taskId", task.id)
+          fd.set("hours", String(hours))
+          fd.set("description", "")
+          fd.set("billable", "true")
+          fd.set("date", new Date().toISOString().split("T")[0])
+          logTime(fd).then(() => onUpdated())
+        }} />
+        <Button type="submit" disabled={isSubmitting}>
+          {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Save Changes
+        </Button>
+      </div>
     </form>
   )
 }

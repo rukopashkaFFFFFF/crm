@@ -98,6 +98,8 @@ export const UserScalarFieldEnum = {
   role: 'role',
   avatar: 'avatar',
   active: 'active',
+  hourlyRate: 'hourlyRate',
+  capacityHours: 'capacityHours',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -202,6 +204,7 @@ export const ProjectScalarFieldEnum = {
   endDate: 'endDate',
   budget: 'budget',
   spent: 'spent',
+  hourlyRate: 'hourlyRate',
   pmId: 'pmId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

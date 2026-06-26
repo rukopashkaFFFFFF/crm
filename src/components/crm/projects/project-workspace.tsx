@@ -4,7 +4,7 @@ import { useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
 import { format } from "date-fns"
 import { toast } from "sonner"
-import { Plus, GanttChart, List, Columns3, ExternalLink } from "lucide-react"
+import { Plus, GanttChart, List, Columns3, ExternalLink, DollarSign } from "lucide-react"
 
 import { updateProject } from "@/lib/actions/projects"
 import { Button } from "@/components/ui/button"
@@ -16,6 +16,7 @@ import { BoardView } from "./board/board-view"
 import { ListView } from "./list/list-view"
 import { TimelineView } from "./timeline/timeline-view"
 import { TaskDetailPanel } from "./task-detail/task-detail-panel"
+import { ProjectFinanceTab } from "./finance/project-finance-tab"
 
 type Project = any
 type User = { id: string; name: string | null; image: string | null }
@@ -101,6 +102,7 @@ export function ProjectWorkspace({ project, users }: Props) {
             <TabsTrigger value="board"><Columns3 className="mr-2 h-4 w-4" />Board</TabsTrigger>
             <TabsTrigger value="list"><List className="mr-2 h-4 w-4" />List</TabsTrigger>
             <TabsTrigger value="timeline"><GanttChart className="mr-2 h-4 w-4" />Timeline</TabsTrigger>
+            <TabsTrigger value="finance"><DollarSign className="mr-2 h-4 w-4" />Finance</TabsTrigger>
           </TabsList>
         </Tabs>
         <Button size="sm" onClick={() => setShowAddTask(true)}><Plus className="mr-1 h-4 w-4" />Add Task</Button>

@@ -94,6 +94,8 @@ model User {
   role          Role     @default(DEVELOPER)
   avatar        String?
   active        Boolean  @default(true)
+  hourlyRate    Decimal  @default(0) @db.Decimal(10, 2)
+  capacityHours Decimal  @default(40) @db.Decimal(5, 2)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -237,6 +239,7 @@ model Project {
   endDate     DateTime?
   budget      Decimal       @default(0) @db.Decimal(12, 2)
   spent       Decimal       @default(0) @db.Decimal(12, 2)
+  hourlyRate  Decimal       @default(0) @db.Decimal(10, 2)
   pmId        String?
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt

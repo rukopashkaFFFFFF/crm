@@ -29,11 +29,13 @@ export type AggregateProject = {
 export type ProjectAvgAggregateOutputType = {
   budget: runtime.Decimal | null
   spent: runtime.Decimal | null
+  hourlyRate: runtime.Decimal | null
 }
 
 export type ProjectSumAggregateOutputType = {
   budget: runtime.Decimal | null
   spent: runtime.Decimal | null
+  hourlyRate: runtime.Decimal | null
 }
 
 export type ProjectMinAggregateOutputType = {
@@ -46,6 +48,7 @@ export type ProjectMinAggregateOutputType = {
   endDate: Date | null
   budget: runtime.Decimal | null
   spent: runtime.Decimal | null
+  hourlyRate: runtime.Decimal | null
   pmId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -61,6 +64,7 @@ export type ProjectMaxAggregateOutputType = {
   endDate: Date | null
   budget: runtime.Decimal | null
   spent: runtime.Decimal | null
+  hourlyRate: runtime.Decimal | null
   pmId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -76,6 +80,7 @@ export type ProjectCountAggregateOutputType = {
   endDate: number
   budget: number
   spent: number
+  hourlyRate: number
   pmId: number
   createdAt: number
   updatedAt: number
@@ -86,11 +91,13 @@ export type ProjectCountAggregateOutputType = {
 export type ProjectAvgAggregateInputType = {
   budget?: true
   spent?: true
+  hourlyRate?: true
 }
 
 export type ProjectSumAggregateInputType = {
   budget?: true
   spent?: true
+  hourlyRate?: true
 }
 
 export type ProjectMinAggregateInputType = {
@@ -103,6 +110,7 @@ export type ProjectMinAggregateInputType = {
   endDate?: true
   budget?: true
   spent?: true
+  hourlyRate?: true
   pmId?: true
   createdAt?: true
   updatedAt?: true
@@ -118,6 +126,7 @@ export type ProjectMaxAggregateInputType = {
   endDate?: true
   budget?: true
   spent?: true
+  hourlyRate?: true
   pmId?: true
   createdAt?: true
   updatedAt?: true
@@ -133,6 +142,7 @@ export type ProjectCountAggregateInputType = {
   endDate?: true
   budget?: true
   spent?: true
+  hourlyRate?: true
   pmId?: true
   createdAt?: true
   updatedAt?: true
@@ -235,6 +245,7 @@ export type ProjectGroupByOutputType = {
   endDate: Date | null
   budget: runtime.Decimal
   spent: runtime.Decimal
+  hourlyRate: runtime.Decimal
   pmId: string | null
   createdAt: Date
   updatedAt: Date
@@ -273,6 +284,7 @@ export type ProjectWhereInput = {
   endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   budget?: Prisma.DecimalFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.StringNullableFilter<"Project"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
@@ -298,6 +310,7 @@ export type ProjectOrderByWithRelationInput = {
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   budget?: Prisma.SortOrder
   spent?: Prisma.SortOrder
+  hourlyRate?: Prisma.SortOrder
   pmId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -326,6 +339,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   budget?: Prisma.DecimalFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.StringNullableFilter<"Project"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
@@ -351,6 +365,7 @@ export type ProjectOrderByWithAggregationInput = {
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   budget?: Prisma.SortOrder
   spent?: Prisma.SortOrder
+  hourlyRate?: Prisma.SortOrder
   pmId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -374,6 +389,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
   budget?: Prisma.DecimalWithAggregatesFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalWithAggregatesFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalWithAggregatesFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
@@ -388,6 +404,7 @@ export type ProjectCreateInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -412,6 +429,7 @@ export type ProjectUncheckedCreateInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -434,6 +452,7 @@ export type ProjectUpdateInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -458,6 +477,7 @@ export type ProjectUncheckedUpdateInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -481,6 +501,7 @@ export type ProjectCreateManyInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -495,6 +516,7 @@ export type ProjectUpdateManyMutationInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -509,6 +531,7 @@ export type ProjectUncheckedUpdateManyInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -534,6 +557,7 @@ export type ProjectCountOrderByAggregateInput = {
   endDate?: Prisma.SortOrder
   budget?: Prisma.SortOrder
   spent?: Prisma.SortOrder
+  hourlyRate?: Prisma.SortOrder
   pmId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -542,6 +566,7 @@ export type ProjectCountOrderByAggregateInput = {
 export type ProjectAvgOrderByAggregateInput = {
   budget?: Prisma.SortOrder
   spent?: Prisma.SortOrder
+  hourlyRate?: Prisma.SortOrder
 }
 
 export type ProjectMaxOrderByAggregateInput = {
@@ -554,6 +579,7 @@ export type ProjectMaxOrderByAggregateInput = {
   endDate?: Prisma.SortOrder
   budget?: Prisma.SortOrder
   spent?: Prisma.SortOrder
+  hourlyRate?: Prisma.SortOrder
   pmId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -569,6 +595,7 @@ export type ProjectMinOrderByAggregateInput = {
   endDate?: Prisma.SortOrder
   budget?: Prisma.SortOrder
   spent?: Prisma.SortOrder
+  hourlyRate?: Prisma.SortOrder
   pmId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -577,6 +604,7 @@ export type ProjectMinOrderByAggregateInput = {
 export type ProjectSumOrderByAggregateInput = {
   budget?: Prisma.SortOrder
   spent?: Prisma.SortOrder
+  hourlyRate?: Prisma.SortOrder
 }
 
 export type ProjectScalarRelationFilter = {
@@ -808,6 +836,7 @@ export type ProjectCreateWithoutPmInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -831,6 +860,7 @@ export type ProjectUncheckedCreateWithoutPmInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutProjectInput
@@ -882,6 +912,7 @@ export type ProjectScalarWhereInput = {
   endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   budget?: Prisma.DecimalFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.StringNullableFilter<"Project"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
@@ -896,6 +927,7 @@ export type ProjectCreateWithoutClientInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   pm?: Prisma.UserCreateNestedOneWithoutManagedProjectsInput
@@ -918,6 +950,7 @@ export type ProjectUncheckedCreateWithoutClientInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -966,6 +999,7 @@ export type ProjectCreateWithoutTasksInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -989,6 +1023,7 @@ export type ProjectUncheckedCreateWithoutTasksInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1026,6 +1061,7 @@ export type ProjectUpdateWithoutTasksInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -1049,6 +1085,7 @@ export type ProjectUncheckedUpdateWithoutTasksInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1070,6 +1107,7 @@ export type ProjectCreateWithoutMilestonesInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1093,6 +1131,7 @@ export type ProjectUncheckedCreateWithoutMilestonesInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1130,6 +1169,7 @@ export type ProjectUpdateWithoutMilestonesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -1153,6 +1193,7 @@ export type ProjectUncheckedUpdateWithoutMilestonesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1174,6 +1215,7 @@ export type ProjectCreateWithoutCommentsInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1197,6 +1239,7 @@ export type ProjectUncheckedCreateWithoutCommentsInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1234,6 +1277,7 @@ export type ProjectUpdateWithoutCommentsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -1257,6 +1301,7 @@ export type ProjectUncheckedUpdateWithoutCommentsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1278,6 +1323,7 @@ export type ProjectCreateWithoutInvoicesInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1301,6 +1347,7 @@ export type ProjectUncheckedCreateWithoutInvoicesInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1338,6 +1385,7 @@ export type ProjectUpdateWithoutInvoicesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -1361,6 +1409,7 @@ export type ProjectUncheckedUpdateWithoutInvoicesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1382,6 +1431,7 @@ export type ProjectCreateWithoutEstimatesInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1405,6 +1455,7 @@ export type ProjectUncheckedCreateWithoutEstimatesInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1442,6 +1493,7 @@ export type ProjectUpdateWithoutEstimatesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -1465,6 +1517,7 @@ export type ProjectUncheckedUpdateWithoutEstimatesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1486,6 +1539,7 @@ export type ProjectCreateWithoutFilesInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1509,6 +1563,7 @@ export type ProjectUncheckedCreateWithoutFilesInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1546,6 +1601,7 @@ export type ProjectUpdateWithoutFilesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -1569,6 +1625,7 @@ export type ProjectUncheckedUpdateWithoutFilesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1590,6 +1647,7 @@ export type ProjectCreateWithoutActivitiesInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1613,6 +1671,7 @@ export type ProjectUncheckedCreateWithoutActivitiesInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1650,6 +1709,7 @@ export type ProjectUpdateWithoutActivitiesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -1673,6 +1733,7 @@ export type ProjectUncheckedUpdateWithoutActivitiesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1694,6 +1755,7 @@ export type ProjectCreateWithoutPortalTokensInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1717,6 +1779,7 @@ export type ProjectUncheckedCreateWithoutPortalTokensInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1754,6 +1817,7 @@ export type ProjectUpdateWithoutPortalTokensInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -1777,6 +1841,7 @@ export type ProjectUncheckedUpdateWithoutPortalTokensInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1799,6 +1864,7 @@ export type ProjectCreateManyPmInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1812,6 +1878,7 @@ export type ProjectUpdateWithoutPmInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -1835,6 +1902,7 @@ export type ProjectUncheckedUpdateWithoutPmInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutProjectNestedInput
@@ -1857,6 +1925,7 @@ export type ProjectUncheckedUpdateManyWithoutPmInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1870,6 +1939,7 @@ export type ProjectCreateManyClientInput = {
   endDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1884,6 +1954,7 @@ export type ProjectUpdateWithoutClientInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pm?: Prisma.UserUpdateOneWithoutManagedProjectsNestedInput
@@ -1906,6 +1977,7 @@ export type ProjectUncheckedUpdateWithoutClientInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1928,6 +2000,7 @@ export type ProjectUncheckedUpdateManyWithoutClientInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   spent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  hourlyRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   pmId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2037,6 +2110,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   endDate?: boolean
   budget?: boolean
   spent?: boolean
+  hourlyRate?: boolean
   pmId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2063,6 +2137,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   endDate?: boolean
   budget?: boolean
   spent?: boolean
+  hourlyRate?: boolean
   pmId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2080,6 +2155,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   endDate?: boolean
   budget?: boolean
   spent?: boolean
+  hourlyRate?: boolean
   pmId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2097,12 +2173,13 @@ export type ProjectSelectScalar = {
   endDate?: boolean
   budget?: boolean
   spent?: boolean
+  hourlyRate?: boolean
   pmId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "name" | "description" | "status" | "startDate" | "endDate" | "budget" | "spent" | "pmId" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "name" | "description" | "status" | "startDate" | "endDate" | "budget" | "spent" | "hourlyRate" | "pmId" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   pm?: boolean | Prisma.Project$pmArgs<ExtArgs>
@@ -2149,6 +2226,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     endDate: Date | null
     budget: runtime.Decimal
     spent: runtime.Decimal
+    hourlyRate: runtime.Decimal
     pmId: string | null
     createdAt: Date
     updatedAt: Date
@@ -2594,6 +2672,7 @@ export interface ProjectFieldRefs {
   readonly endDate: Prisma.FieldRef<"Project", 'DateTime'>
   readonly budget: Prisma.FieldRef<"Project", 'Decimal'>
   readonly spent: Prisma.FieldRef<"Project", 'Decimal'>
+  readonly hourlyRate: Prisma.FieldRef<"Project", 'Decimal'>
   readonly pmId: Prisma.FieldRef<"Project", 'String'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Project", 'DateTime'>
