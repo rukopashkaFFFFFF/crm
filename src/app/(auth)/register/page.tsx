@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Suspense } from "react"
 import { RegisterForm } from "./register-form"
 
 export const metadata: Metadata = {
@@ -16,7 +17,9 @@ export default function RegisterPage() {
             You were invited to join the CRM
           </p>
         </div>
-        <RegisterForm />
+        <Suspense fallback={<div className="text-center text-sm text-muted-foreground py-8">Loading...</div>}>
+          <RegisterForm />
+        </Suspense>
       </div>
     </div>
   )
