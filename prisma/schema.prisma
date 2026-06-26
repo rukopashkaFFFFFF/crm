@@ -335,14 +335,16 @@ model TimeEntry {
 model Comment {
   id         String   @id @default(cuid())
   content    String
-  authorId   String
+  authorId   String?
+  authorName String?
   projectId  String?
   taskId     String?
   isInternal Boolean  @default(false)
+  deletedAt  DateTime?
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  author  User     @relation(fields: [authorId], references: [id])
+  author  User?    @relation(fields: [authorId], references: [id])
   project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
   task    Task?    @relation(fields: [taskId], references: [id], onDelete: Cascade)
   files   Attachment[]

@@ -262,9 +262,11 @@ export const CommentScalarFieldEnum = {
   id: 'id',
   content: 'content',
   authorId: 'authorId',
+  authorName: 'authorName',
   projectId: 'projectId',
   taskId: 'taskId',
   isInternal: 'isInternal',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

@@ -4,7 +4,7 @@ import { useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
 import { format } from "date-fns"
 import { toast } from "sonner"
-import { Plus, GanttChart, List, Columns3, Files, DollarSign, Settings } from "lucide-react"
+import { Plus, GanttChart, List, Columns3, ExternalLink } from "lucide-react"
 
 import { updateProject } from "@/lib/actions/projects"
 import { Button } from "@/components/ui/button"
@@ -83,6 +83,9 @@ export function ProjectWorkspace({ project, users }: Props) {
             </Select>
           </div>
         </div>
+        <div className="flex items-start gap-2">
+          <PortalLinkButton projectId={project.id} clientName={project.client.name} />
+        </div>
       </div>
 
       <div className="grid grid-cols-4 gap-3">
@@ -138,5 +141,34 @@ export function ProjectWorkspace({ project, users }: Props) {
         onUpdated={() => router.refresh()}
       />
     </div>
+  )
+}
+
+function PortalLinkButton({ projectId, clientName }: { projectId: string; clientName: string }) {
+  const [generating, setGenerating] = useState(false)
+
+  async function handleGenerate() {
+    setGenerating(true)
+    try {
+      const res = await fetch("/api/portal/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ projectId }),
+      })
+      const data = await res.json()
+      if (!res.ok) { toast.error(data.error || "Failed"); return }
+      toast.success("Portal link generated and sent to client")
+    } catch {
+      toast.error("Failed to generate portal link")
+    } finally {
+      setGenerating(false)
+    }
+  }
+
+  return (
+    <Button variant="outline" size="sm" onClick={handleGenerate} disabled={generating}>
+      <ExternalLink className="mr-2 h-4 w-4" />
+      {generating ? "Sending..." : "Send Portal Link"}
+    </Button>
   )
 }
