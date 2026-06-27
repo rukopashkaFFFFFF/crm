@@ -1,4 +1,4 @@
-import { auth } from "@/lib/auth"
+import { getToken } from "next-auth/jwt"
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 
@@ -7,7 +7,10 @@ const apiAuthPrefix = "/api/auth"
 const clientPortalPrefix = "/client-portal"
 
 export async function proxy(request: NextRequest) {
-  const session = await auth()
+  const token = await getToken({
+    req: request,
+    secret: process.env.NEXTAUTH_SECRET,
+  })
   const { pathname } = request.nextUrl
 
   const isPublic = publicRoutes.some((r) => pathname.startsWith(r))
@@ -18,11 +21,11 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next()
   }
 
-  if (!session && !isPublic) {
+  if (!token && !isPublic) {
     return NextResponse.redirect(new URL("/login", request.url))
   }
 
-  if (session && isPublic) {
+  if (token && isPublic) {
     return NextResponse.redirect(new URL("/dashboard", request.url))
   }
 

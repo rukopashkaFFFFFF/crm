@@ -187,6 +187,12 @@ export const LeadScalarFieldEnum = {
   expectedCloseDate: 'expectedCloseDate',
   notes: 'notes',
   lostReason: 'lostReason',
+  externalId: 'externalId',
+  source: 'source',
+  quizAnswers: 'quizAnswers',
+  utmData: 'utmData',
+  deviceInfo: 'deviceInfo',
+  behaviorData: 'behaviorData',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -395,6 +401,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const JsonNullValueInput = {

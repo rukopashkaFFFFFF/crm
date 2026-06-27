@@ -6,6 +6,7 @@ import { format } from "date-fns"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Globe } from "lucide-react"
 
 type Lead = any
 
@@ -52,9 +53,17 @@ export function LeadCard({ lead, onClick }: Props) {
       )}
     >
       <div className="flex items-center justify-between mb-2">
-        <p className="text-sm font-medium leading-tight">{lead.client?.name || "Unknown"}</p>
+        <div className="flex items-center gap-2 min-w-0">
+          <p className="text-sm font-medium leading-tight truncate">{lead.client?.name || "Unknown"}</p>
+          {lead.externalId && (
+            <Badge variant="outline" className="text-[10px] gap-1 border-blue-500/50 text-blue-400 shrink-0">
+              <Globe className="h-2.5 w-2.5" />
+              {lead.externalId}
+            </Badge>
+          )}
+        </div>
         {lead.expectedCloseDate && (
-          <span className="text-[10px] text-muted-foreground whitespace-nowrap ml-2">
+          <span className="text-[10px] text-muted-foreground whitespace-nowrap ml-2 shrink-0">
             {format(new Date(lead.expectedCloseDate), "MMM d")}
           </span>
         )}

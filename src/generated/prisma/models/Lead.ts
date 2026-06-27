@@ -45,6 +45,8 @@ export type LeadMinAggregateOutputType = {
   expectedCloseDate: Date | null
   notes: string | null
   lostReason: string | null
+  externalId: string | null
+  source: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -58,6 +60,8 @@ export type LeadMaxAggregateOutputType = {
   expectedCloseDate: Date | null
   notes: string | null
   lostReason: string | null
+  externalId: string | null
+  source: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -71,6 +75,12 @@ export type LeadCountAggregateOutputType = {
   expectedCloseDate: number
   notes: number
   lostReason: number
+  externalId: number
+  source: number
+  quizAnswers: number
+  utmData: number
+  deviceInfo: number
+  behaviorData: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -96,6 +106,8 @@ export type LeadMinAggregateInputType = {
   expectedCloseDate?: true
   notes?: true
   lostReason?: true
+  externalId?: true
+  source?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -109,6 +121,8 @@ export type LeadMaxAggregateInputType = {
   expectedCloseDate?: true
   notes?: true
   lostReason?: true
+  externalId?: true
+  source?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -122,6 +136,12 @@ export type LeadCountAggregateInputType = {
   expectedCloseDate?: true
   notes?: true
   lostReason?: true
+  externalId?: true
+  source?: true
+  quizAnswers?: true
+  utmData?: true
+  deviceInfo?: true
+  behaviorData?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -222,6 +242,12 @@ export type LeadGroupByOutputType = {
   expectedCloseDate: Date | null
   notes: string | null
   lostReason: string | null
+  externalId: string | null
+  source: string | null
+  quizAnswers: runtime.JsonValue | null
+  utmData: runtime.JsonValue | null
+  deviceInfo: runtime.JsonValue | null
+  behaviorData: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
   _count: LeadCountAggregateOutputType | null
@@ -258,6 +284,12 @@ export type LeadWhereInput = {
   expectedCloseDate?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Lead"> | string | null
   lostReason?: Prisma.StringNullableFilter<"Lead"> | string | null
+  externalId?: Prisma.StringNullableFilter<"Lead"> | string | null
+  source?: Prisma.StringNullableFilter<"Lead"> | string | null
+  quizAnswers?: Prisma.JsonNullableFilter<"Lead">
+  utmData?: Prisma.JsonNullableFilter<"Lead">
+  deviceInfo?: Prisma.JsonNullableFilter<"Lead">
+  behaviorData?: Prisma.JsonNullableFilter<"Lead">
   createdAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
@@ -272,6 +304,12 @@ export type LeadOrderByWithRelationInput = {
   expectedCloseDate?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   lostReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  externalId?: Prisma.SortOrderInput | Prisma.SortOrder
+  source?: Prisma.SortOrderInput | Prisma.SortOrder
+  quizAnswers?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmData?: Prisma.SortOrderInput | Prisma.SortOrder
+  deviceInfo?: Prisma.SortOrderInput | Prisma.SortOrder
+  behaviorData?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   client?: Prisma.ClientOrderByWithRelationInput
@@ -279,6 +317,7 @@ export type LeadOrderByWithRelationInput = {
 
 export type LeadWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  externalId?: string
   AND?: Prisma.LeadWhereInput | Prisma.LeadWhereInput[]
   OR?: Prisma.LeadWhereInput[]
   NOT?: Prisma.LeadWhereInput | Prisma.LeadWhereInput[]
@@ -289,10 +328,15 @@ export type LeadWhereUniqueInput = Prisma.AtLeast<{
   expectedCloseDate?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Lead"> | string | null
   lostReason?: Prisma.StringNullableFilter<"Lead"> | string | null
+  source?: Prisma.StringNullableFilter<"Lead"> | string | null
+  quizAnswers?: Prisma.JsonNullableFilter<"Lead">
+  utmData?: Prisma.JsonNullableFilter<"Lead">
+  deviceInfo?: Prisma.JsonNullableFilter<"Lead">
+  behaviorData?: Prisma.JsonNullableFilter<"Lead">
   createdAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
-}, "id">
+}, "id" | "externalId">
 
 export type LeadOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -303,6 +347,12 @@ export type LeadOrderByWithAggregationInput = {
   expectedCloseDate?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   lostReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  externalId?: Prisma.SortOrderInput | Prisma.SortOrder
+  source?: Prisma.SortOrderInput | Prisma.SortOrder
+  quizAnswers?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmData?: Prisma.SortOrderInput | Prisma.SortOrder
+  deviceInfo?: Prisma.SortOrderInput | Prisma.SortOrder
+  behaviorData?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.LeadCountOrderByAggregateInput
@@ -324,6 +374,12 @@ export type LeadScalarWhereWithAggregatesInput = {
   expectedCloseDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   lostReason?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  externalId?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  source?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  quizAnswers?: Prisma.JsonNullableWithAggregatesFilter<"Lead">
+  utmData?: Prisma.JsonNullableWithAggregatesFilter<"Lead">
+  deviceInfo?: Prisma.JsonNullableWithAggregatesFilter<"Lead">
+  behaviorData?: Prisma.JsonNullableWithAggregatesFilter<"Lead">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Lead"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Lead"> | Date | string
 }
@@ -336,6 +392,12 @@ export type LeadCreateInput = {
   expectedCloseDate?: Date | string | null
   notes?: string | null
   lostReason?: string | null
+  externalId?: string | null
+  source?: string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutLeadsInput
@@ -350,6 +412,12 @@ export type LeadUncheckedCreateInput = {
   expectedCloseDate?: Date | string | null
   notes?: string | null
   lostReason?: string | null
+  externalId?: string | null
+  source?: string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -362,6 +430,12 @@ export type LeadUpdateInput = {
   expectedCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutLeadsNestedInput
@@ -376,6 +450,12 @@ export type LeadUncheckedUpdateInput = {
   expectedCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -389,6 +469,12 @@ export type LeadCreateManyInput = {
   expectedCloseDate?: Date | string | null
   notes?: string | null
   lostReason?: string | null
+  externalId?: string | null
+  source?: string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -401,6 +487,12 @@ export type LeadUpdateManyMutationInput = {
   expectedCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -414,6 +506,12 @@ export type LeadUncheckedUpdateManyInput = {
   expectedCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -437,6 +535,12 @@ export type LeadCountOrderByAggregateInput = {
   expectedCloseDate?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   lostReason?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
+  source?: Prisma.SortOrder
+  quizAnswers?: Prisma.SortOrder
+  utmData?: Prisma.SortOrder
+  deviceInfo?: Prisma.SortOrder
+  behaviorData?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -455,6 +559,8 @@ export type LeadMaxOrderByAggregateInput = {
   expectedCloseDate?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   lostReason?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -468,6 +574,8 @@ export type LeadMinOrderByAggregateInput = {
   expectedCloseDate?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   lostReason?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -539,6 +647,12 @@ export type LeadCreateWithoutClientInput = {
   expectedCloseDate?: Date | string | null
   notes?: string | null
   lostReason?: string | null
+  externalId?: string | null
+  source?: string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -551,6 +665,12 @@ export type LeadUncheckedCreateWithoutClientInput = {
   expectedCloseDate?: Date | string | null
   notes?: string | null
   lostReason?: string | null
+  externalId?: string | null
+  source?: string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -593,6 +713,12 @@ export type LeadScalarWhereInput = {
   expectedCloseDate?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Lead"> | string | null
   lostReason?: Prisma.StringNullableFilter<"Lead"> | string | null
+  externalId?: Prisma.StringNullableFilter<"Lead"> | string | null
+  source?: Prisma.StringNullableFilter<"Lead"> | string | null
+  quizAnswers?: Prisma.JsonNullableFilter<"Lead">
+  utmData?: Prisma.JsonNullableFilter<"Lead">
+  deviceInfo?: Prisma.JsonNullableFilter<"Lead">
+  behaviorData?: Prisma.JsonNullableFilter<"Lead">
   createdAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
 }
@@ -605,6 +731,12 @@ export type LeadCreateManyClientInput = {
   expectedCloseDate?: Date | string | null
   notes?: string | null
   lostReason?: string | null
+  externalId?: string | null
+  source?: string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -617,6 +749,12 @@ export type LeadUpdateWithoutClientInput = {
   expectedCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -629,6 +767,12 @@ export type LeadUncheckedUpdateWithoutClientInput = {
   expectedCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -641,6 +785,12 @@ export type LeadUncheckedUpdateManyWithoutClientInput = {
   expectedCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quizAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  utmData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  behaviorData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -656,6 +806,12 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   expectedCloseDate?: boolean
   notes?: boolean
   lostReason?: boolean
+  externalId?: boolean
+  source?: boolean
+  quizAnswers?: boolean
+  utmData?: boolean
+  deviceInfo?: boolean
+  behaviorData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
@@ -670,6 +826,12 @@ export type LeadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   expectedCloseDate?: boolean
   notes?: boolean
   lostReason?: boolean
+  externalId?: boolean
+  source?: boolean
+  quizAnswers?: boolean
+  utmData?: boolean
+  deviceInfo?: boolean
+  behaviorData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
@@ -684,6 +846,12 @@ export type LeadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   expectedCloseDate?: boolean
   notes?: boolean
   lostReason?: boolean
+  externalId?: boolean
+  source?: boolean
+  quizAnswers?: boolean
+  utmData?: boolean
+  deviceInfo?: boolean
+  behaviorData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
@@ -698,11 +866,17 @@ export type LeadSelectScalar = {
   expectedCloseDate?: boolean
   notes?: boolean
   lostReason?: boolean
+  externalId?: boolean
+  source?: boolean
+  quizAnswers?: boolean
+  utmData?: boolean
+  deviceInfo?: boolean
+  behaviorData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "stage" | "value" | "probability" | "expectedCloseDate" | "notes" | "lostReason" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
+export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "stage" | "value" | "probability" | "expectedCloseDate" | "notes" | "lostReason" | "externalId" | "source" | "quizAnswers" | "utmData" | "deviceInfo" | "behaviorData" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
 export type LeadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }
@@ -727,6 +901,12 @@ export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     expectedCloseDate: Date | null
     notes: string | null
     lostReason: string | null
+    externalId: string | null
+    source: string | null
+    quizAnswers: runtime.JsonValue | null
+    utmData: runtime.JsonValue | null
+    deviceInfo: runtime.JsonValue | null
+    behaviorData: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["lead"]>
@@ -1161,6 +1341,12 @@ export interface LeadFieldRefs {
   readonly expectedCloseDate: Prisma.FieldRef<"Lead", 'DateTime'>
   readonly notes: Prisma.FieldRef<"Lead", 'String'>
   readonly lostReason: Prisma.FieldRef<"Lead", 'String'>
+  readonly externalId: Prisma.FieldRef<"Lead", 'String'>
+  readonly source: Prisma.FieldRef<"Lead", 'String'>
+  readonly quizAnswers: Prisma.FieldRef<"Lead", 'Json'>
+  readonly utmData: Prisma.FieldRef<"Lead", 'Json'>
+  readonly deviceInfo: Prisma.FieldRef<"Lead", 'Json'>
+  readonly behaviorData: Prisma.FieldRef<"Lead", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Lead", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Lead", 'DateTime'>
 }

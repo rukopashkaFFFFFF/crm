@@ -5,9 +5,7 @@ import { Bell, CheckCheck, Loader2 } from "lucide-react"
 import { format } from "date-fns"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
-
 import { getUnreadCount, getNotifications, markNotificationRead, markAllNotificationsRead } from "@/lib/actions/notifications"
-import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
   DropdownMenu,
@@ -76,15 +74,13 @@ export function NotificationBell() {
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
-      <DropdownMenuTrigger>
-        <Button variant="ghost" size="icon" className="relative">
-          <Bell className="h-5 w-5" />
-          {unread > 0 && (
-            <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-[10px]">
-              {unread > 9 ? "9+" : unread}
-            </Badge>
-          )}
-        </Button>
+      <DropdownMenuTrigger className="relative inline-flex items-center justify-center rounded-md p-2 hover:bg-accent transition-colors">
+        <Bell className="h-5 w-5" />
+        {unread > 0 && (
+          <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-[10px]">
+            {unread > 9 ? "9+" : unread}
+          </Badge>
+        )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-80 max-h-[70vh] overflow-y-auto">
         <DropdownMenuLabel className="flex items-center justify-between">

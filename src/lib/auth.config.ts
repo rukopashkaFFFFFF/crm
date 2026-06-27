@@ -26,23 +26,6 @@ export const authConfig: NextAuthConfig = {
       }
       return session
     },
-    authorized({ auth, request: { nextUrl } }) {
-      const { pathname } = nextUrl
-      const isAuthPage = pathname.startsWith("/login") || pathname.startsWith("/register")
-      const isApiAuthRoute = pathname.startsWith("/api/auth")
-      const isClientPortal = pathname.startsWith("/client-portal")
-      const isPublic = isAuthPage || isApiAuthRoute || isClientPortal
-
-      if (!auth && !isPublic) {
-        return Response.redirect(new URL("/login", nextUrl))
-      }
-
-      if (auth && isAuthPage) {
-        return Response.redirect(new URL("/dashboard", nextUrl))
-      }
-
-      return true
-    },
   },
   providers: [
     Credentials({

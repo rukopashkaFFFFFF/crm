@@ -217,6 +217,12 @@ model Lead {
   expectedCloseDate DateTime?
   notes             String?
   lostReason        String?
+  externalId        String?   @unique
+  source            String?
+  quizAnswers       Json?
+  utmData           Json?
+  deviceInfo        Json?
+  behaviorData      Json?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
@@ -226,6 +232,7 @@ model Lead {
   @@index([stage])
   @@index([probability])
   @@index([clientId, stage])
+  @@index([externalId])
   @@map("leads")
 }
 

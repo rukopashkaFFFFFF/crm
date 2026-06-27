@@ -1,5 +1,3 @@
-import type { Role } from "@/generated/prisma/client"
-
 type Permission = {
   canView: string[]
   canManage: string[]
@@ -40,7 +38,7 @@ export function canAccess(role: string, resource: string, action: "view" | "mana
   return false
 }
 
-export function getRoleBadgeVariant(role: Role): "default" | "secondary" | "destructive" | "outline" {
+export function getRoleBadgeVariant(role: string): "default" | "secondary" | "destructive" | "outline" {
   const variants: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
     OWNER: "destructive",
     PM: "default",

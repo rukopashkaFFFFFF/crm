@@ -89,6 +89,34 @@ export function LeadDetailPanel({ lead, onClose, clients, onUpdated }: Props) {
                 </div>
               )}
 
+              {lead.externalId && (
+                <div className="space-y-2 p-3 rounded-lg bg-muted/50">
+                  <h4 className="text-sm font-medium text-muted-foreground flex items-center gap-1">
+                    🌐 Данные с лендинга
+                  </h4>
+                  <div className="text-xs space-y-1 text-muted-foreground">
+                    <p><span className="font-medium text-foreground">Заявка:</span> {lead.externalId}</p>
+                    <p><span className="font-medium text-foreground">Источник:</span> {lead.source || "—"}</p>
+                    {lead.quizAnswers && typeof lead.quizAnswers === "object" && (
+                      <div>
+                        <span className="font-medium text-foreground">Ответы квиза:</span>
+                        <pre className="mt-1 text-[11px] whitespace-pre-wrap">
+                          {JSON.stringify(lead.quizAnswers, null, 2)}
+                        </pre>
+                      </div>
+                    )}
+                    {lead.utmData && typeof lead.utmData === "object" && Object.keys(lead.utmData).length > 0 && (
+                      <div className="mt-2">
+                        <span className="font-medium text-foreground">UTM / Источник:</span>
+                        <pre className="mt-1 text-[11px] whitespace-pre-wrap">
+                          {JSON.stringify(lead.utmData, null, 2)}
+                        </pre>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
               <Separator />
 
               <LeadEditForm lead={lead} onSuccess={onUpdated} />

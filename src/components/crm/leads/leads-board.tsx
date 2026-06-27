@@ -19,6 +19,9 @@ import { LeadColumn } from "./lead-column"
 import { LeadCard } from "./lead-card"
 import { LeadDetailPanel } from "./lead-detail-panel"
 import { CreateLeadDialog } from "./create-lead-dialog"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Globe } from "lucide-react"
 
 type Lead = any
 type Client = { id: string; name: string }
@@ -42,20 +45,30 @@ export function LeadsBoard({ leads, clients }: Props) {
   const [activeLead, setActiveLead] = useState<Lead | null>(null)
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null)
   const [showCreate, setShowCreate] = useState(false)
+  const [landingFilter, setLandingFilter] = useState(false)
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } })
   )
 
+  const filtered = useMemo(() => {
+    if (!landingFilter) return leads
+    return leads.filter((l) => l.externalId || l.source === "quiz" || l.source === "calculator" || l.source === "exit_intent")
+  }, [leads, landingFilter])
+
+  const landingLeadsCount = useMemo(() => {
+    return leads.filter((l) => l.externalId).length
+  }, [leads])
+
   const grouped = useMemo(() => {
     const map: Record<string, Lead[]> = {}
     STAGES.forEach((s) => {
-      map[s.key] = leads
+      map[s.key] = filtered
         .filter((l) => l.stage === s.key)
         .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     })
     return map
-  }, [leads])
+  }, [filtered])
 
   function handleDragStart(event: DragStartEvent) {
     const lead = leads.find((l) => l.id === event.active.id)
@@ -84,7 +97,21 @@ export function LeadsBoard({ leads, clients }: Props) {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end">
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2">
+          <Button
+            variant={landingFilter ? "default" : "outline"}
+            size="sm"
+            onClick={() => setLandingFilter(!landingFilter)}
+            className="gap-2"
+          >
+            <Globe className="h-4 w-4" />
+            С сайта
+            {landingLeadsCount > 0 && (
+              <Badge variant="secondary" className="ml-1">{landingLeadsCount}</Badge>
+            )}
+          </Button>
+        </div>
         <CreateLeadDialog clients={clients} onCreated={() => router.refresh()} />
       </div>
 

@@ -6,10 +6,8 @@ import {
   LayoutDashboard,
   Users,
   Briefcase,
-  ListTodo,
   Clock,
   ClipboardList,
-  Settings,
   UserPlus,
   DollarSign,
   BarChart,
@@ -36,13 +34,11 @@ const navItems = [
   { href: "/dashboard/clients", label: "Clients", icon: Users, resource: "clients" },
   { href: "/dashboard/leads", label: "Leads", icon: ClipboardList, resource: "leads" },
   { href: "/dashboard/projects", label: "Projects", icon: Briefcase, resource: "projects" },
-  { href: "/dashboard/tasks", label: "Tasks", icon: ListTodo, resource: "tasks" },
   { href: "/dashboard/time", label: "Time", icon: Clock, resource: "time" },
   { href: "/dashboard/finance", label: "Finance", icon: DollarSign, resource: "invoices" },
   { href: "/dashboard/team", label: "Team", icon: UserPlus, resource: "team" },
   { href: "/dashboard/reports", label: "Reports", icon: BarChart, resource: "reports" },
   { href: "/dashboard/analytics", label: "Analytics", icon: TrendingUp, resource: "analytics" },
-  { href: "/dashboard/settings", label: "Settings", icon: Settings, resource: "settings" },
 ]
 
 function getInitials(name?: string | null): string {
